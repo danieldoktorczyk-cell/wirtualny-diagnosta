@@ -19,7 +19,7 @@ const MOJE=AUTA.Audi[0];
 // Dźwięk: oryginalne nagrania, skaner reaguje na ich głośność
 let ac,an,bufor={},gra=null,wl=false,probki;
 const zaladuj=async k=>bufor[k]??=fetch(`glos/${k}.mp3`).then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b));
-const ustawDzwiek=v=>{wl=v;if(v&&!ac){ac=new(window.AudioContext||webkitAudioContext);an=ac.createAnalyser();an.fftSize=512;probki=new Uint8Array(512);an.connect(ac.destination)}ac?.resume();if(!v)stop();$$('.dzwiek').forEach(b=>{b.setAttribute('aria-pressed',v);b.textContent=v?'Wyłącz dźwięk':'Włącz dźwięk'})};
+const ustawDzwiek=v=>{wl=v;if(v&&!ac){ac=new(window.AudioContext||webkitAudioContext);an=ac.createAnalyser();an.fftSize=512;probki=new Uint8Array(512);an.connect(ac.destination)}ac?.resume();if(!v)stop();$$('.dzwiek').forEach(b=>{b.setAttribute('aria-pressed',v);b.title=v?'Wyłącz dźwięk':'Włącz dźwięk';b.setAttribute('aria-label',b.title)})};
 const stop=()=>{try{gra?.stop()}catch{}gra=null};
 const mow=async k=>{if(!wl)return;stop();const zn=gra={stop(){}};try{const b=await zaladuj(k);if(gra!==zn)return;const s=ac.createBufferSource();s.buffer=b;s.connect(an);s.onended=()=>{if(gra===s)gra=null};s.start();gra=s}catch(e){gra=null;console.warn('Nagranie',e)}};
 $$('.dzwiek').forEach(b=>b.onclick=()=>{ustawDzwiek(!wl);if(wl)mow(widok=='holo'?STANY[stan].glos:$('#start').classList.contains('film')?'rozgrzewam':'rozgrzany')});
