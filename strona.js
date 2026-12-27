@@ -52,7 +52,7 @@ const o=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.
 // Scena
 const plotno=$('#scena');try{sc=zrobScene(plotno,tel||(navigator.hardwareConcurrency||8)<=4)}catch(e){console.warn(e)}
 const CZAS=10.6;let t0=null,koniec=true,cx=0,cy=0,cw=0,poziom=0;
-const start=$('#start');const koniecWstepu=()=>{koniec=true;start.classList.add('gotowe');start.classList.remove('film');try{sessionStorage.wd=1}catch{}};
+const start=$('#start');const koniecWstepu=()=>{koniec=true;start.classList.add('gotowe');start.classList.remove('film');};
 $('#pomin').onclick=koniecWstepu;
 if(!sc){document.documentElement.classList.add('bez-sceny');koniecWstepu()}
 else(async()=>{
@@ -70,7 +70,10 @@ else(async()=>{
   // napisy, które przy przewijaniu przejechałyby po aucie, gasną wcześniej
   const o1=1-gl(.03,.15,h),o2=1-gl(.01,.13,u),o3=waski?gl(.8,.97,u):1;for(const e of znika){if(e==tresc&&!waski){e.style.opacity=e.style.pointerEvents='';continue}e.style.opacity=o1<1?o1:'';e.style.pointerEvents=o1<.3?'none':''}const o4=gl(.8,.98,h);symul.style.opacity=o4<1?o4:'';okno.style.opacity=o2<1?o2:'';nagA.style.opacity=o3<1?o3:'';
   widok=u>.5?'auto':h>.5?'holo':'start';return[p,a,waski?Math.min(0,a.top):Math.min(0,a.bottom-innerHeight)]};
- let film=false;try{film=!spokoj&&!sessionStorage.wd&&scrollY<40}catch{film=!spokoj}
+ // Wstęp gra przy każdym wejściu na górę strony i przy każdym odświeżeniu; nie gra po wejściu z odnośnika do sekcji ani po „wstecz”.
+ const jak=performance.getEntriesByType('navigation')[0]?.type;
+ if(jak=='reload'&&!spokoj){history.scrollRestoration='manual';if(location.hash)history.replaceState(null,'',location.pathname+location.search);const naGore=()=>scrollTo({top:0,behavior:'instant'});naGore();addEventListener('load',()=>{if(start.classList.contains('film'))naGore();setTimeout(()=>history.scrollRestoration='auto',300)},{once:true})}
+ const film=!spokoj&&(jak=='reload'||jak!='back_forward'&&!location.hash&&scrollY<40);
  // Nagranie studyjne auta; gdy nie wczyta się w 3 s albo przeglądarka go nie puści, wstęp gra ze zdjęcia.
  let kino=null,ruszylo=false,odKina=0,pominiety=false;$('#pomin').addEventListener('click',()=>pominiety=true);if(film){start.classList.add('film');start.dataset.akt=0}const wezKino=()=>new Promise(ok=>{const v=kino||document.createElement('video');if(kino&&v.currentTime==0)return ok(v);v.muted=true;v.playsInline=true;v.preload='auto';v.src='film/hero.mp4';const t=setTimeout(()=>ok(null),3000);v.onloadeddata=()=>{clearTimeout(t);kino=v;ok(v)};v.onerror=()=>{clearTimeout(t);ok(null)};v.load()});
  const graj=async()=>{const[f,l,v]=await Promise.all([sc.obraz('img/foto.webp'),sc.obraz('img/swiatla.webp'),wezKino()]);if(pominiety){pominiety=false;return}sc.zdjecie(f,l);ruszylo=false;odKina=0;S.film=v?1:0;if(v){v.pause();sc.nagranie(v)}S.skan=0;S.lampy=0;t0=performance.now();koniec=false;start.classList.remove('gotowe');start.dataset.akt=0;start.classList.add('film')};
