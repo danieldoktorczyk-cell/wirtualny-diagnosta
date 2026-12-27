@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Wersje – Wirtualny Diagnosta</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000">
+<meta name="description" content="Co weszło w kolejnych wersjach aplikacji Wirtualny Diagnosta i nad czym pracujemy.">
+<link rel="icon" href="ikona.svg" type="image/svg+xml"><link rel="stylesheet" href="styl.css?v=2">
+<style>
+main{padding:clamp(24px,4vw,56px) max(5vw,20px) 96px}.w{max-width:1120px;margin:auto}
+h1{font-size:clamp(36px,5.6vw,68px);max-width:14ch}.wst{color:#c9d4df;font-size:clamp(18px,1.6vw,21px);margin-top:20px;max-width:56ch}
+.dzial{font-size:clamp(26px,3vw,38px);margin:clamp(56px,8vw,96px) 0 8px}.dzial+p{color:var(--cichy);margin-bottom:28px}
+.wyd{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:12px 48px;padding:34px 0;border-top:1px solid var(--linia);scroll-margin-top:16px}
+.wyd h3{font:clamp(26px,3vw,36px)/1.1 Michroma,sans-serif;margin:0;transform:skewX(-10deg);transform-origin:left}.wyd .kiedy{color:var(--cichy);margin-top:12px}
+.stan{display:inline-block;margin-top:14px;font-weight:600;padding-left:20px;position:relative}.stan::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;background:currentColor}
+.stan.teraz{color:#5fe39a}.stan.robi{color:var(--bursztyn)}.stan.potem{color:var(--blekit)}
+.wyd h4{font-size:clamp(20px,2vw,25px);line-height:1.25;font-weight:600;margin:0 0 14px}
+.wyd ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}.wyd li{padding-left:22px;position:relative;color:#d3dce6;max-width:66ch}.wyd li::before{content:"";position:absolute;left:0;top:.72em;width:11px;height:2px;background:var(--czerwien)}.wyd li b{color:var(--ink);font-weight:600}
+.uw{color:var(--cichy);margin-top:16px;font-size:16px}
+.auta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 18px;margin:0 0 22px}.auta img{display:block;width:100%;height:auto;aspect-ratio:1180/640}.auta figure{margin:0}.auta figcaption{font-size:14px;color:var(--cichy);text-align:center}
+.duze{display:block;width:min(100%,620px);height:auto;margin:0 0 18px -14px}
+.start{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+@media(max-width:760px){.wyd{grid-template-columns:minmax(0,1fr);gap:18px;padding:28px 0 32px}.wyd .kiedy,.stan{margin-top:8px}.auta{grid-template-columns:repeat(2,minmax(0,1fr))}.duze{margin-left:-6px}}
+</style></head><body>
+<header><a class="znak" href="index.html"><i></i>Wirtualny Diagnosta</a><nav aria-label="Główna"><a href="wersje.html" aria-current="page">Wersje</a><a href="aktualnosci.html">Aktualności</a><a href="pytania.html">Pytania</a><a href="index.html#testy">Testy</a></nav></header>
+<main><div class="w"><h1>Co nowego potrafi Diagnosta</h1>
+<p class="wst">Wszystkie wersje aplikacji, od pierwszych prób w jednym Audi do dziś, i to, nad czym teraz pracuję. Aplikacja jest w testach, więc zmienia się szybko.</p>
+
+<h2 class="dzial">W planach</h2><p>Zakres może się zmienić po testach. Dat nie podaję, bo wersja wychodzi dopiero wtedy, gdy jest sprawdzona.</p>
+<article class="wyd" id="v066"><div><h3>0.6.6</h3><p class="stan robi">W przygotowaniu</p></div><div><h4>Więcej aut i osobny pulpit dla benzyny</h4>
+<div class="auta"><figure><img src="auta/skoda-octavia-iii-combi-przed.webp" alt="" loading="lazy" width="1180" height="640"><figcaption>Škoda Octavia III</figcaption></figure><figure><img src="auta/vw-golf-vii-hatchback-przed.webp" alt="" loading="lazy" width="1180" height="640"><figcaption>Volkswagen Golf VII</figcaption></figure><figure><img src="auta/seat-leon-iii-hatchback-przed.webp" alt="" loading="lazy" width="1180" height="640"><figcaption>Seat Leon III</figcaption></figure><figure><img src="auta/a6-c8-avant-przed.webp" alt="" loading="lazy" width="1180" height="640"><figcaption>Audi A6 C8</figcaption></figure></div>
+<ul><li><b>22 nowe sylwetki:</b> Audi A4 B8, A6 C8, S6, Q3 i RS3, Škoda Octavia i Superb, Volkswagen Golf, Passat i Tiguan Allspace, Seat Leon. Na początek z podstawowymi odczytami, bez ocen i porad.</li>
+<li><b>„Pomóż dodać swoje auto”.</b> Nie ma Twojego modelu? Przejedź się z aplikacją i jednym przyciskiem wyślij to, co auto podało.</li>
+<li><b>Benzyna:</b> własny pulpit i komunikaty, między innymi o rozgrzewaniu katalizatora i zimnym oleju.</li>
+<li><b>Kilka aut w jednym telefonie.</b> Każde z własnym Serwisem, przebiegiem i historią jazd.</li>
+<li><b>Głośność komunikatów</b> do wyboru. Ważne ostrzeżenia zawsze w pełni słyszalne.</li>
+<li><b>Dokładniejsze ostrzeżenie o ładowaniu</b> akumulatora, mniej zależne od adaptera.</li>
+<li><b>Płynniejsza animacja</b> przy łączeniu z autem.</li></ul></div></article>
+<article class="wyd" id="v067"><div><h3>0.6.7</h3><p class="stan potem">Następna w kolejce</p></div><div><h4>Najpierw sprawdzam, potem pokazuję</h4>
+<ul><li><b>Automatyczna skrzynia biegów:</b> pierwsze odczyty, na początek w moim aucie.</li><li><b>Sadza w filtrze w nowszych dieslach:</b> szukam wiarygodnych danych.</li><li><b>Więcej parametrów</b> z różnych silników zapisywanych do analizy.</li></ul>
+<p class="uw">Te dane najpierw trafią tylko do zapisu jazdy. Na ekranie pojawią się dopiero, gdy potwierdzę, że są prawdziwe.</p></div></article>
+<article class="wyd" id="dalej"><div><h3>Dalej</h3><p class="stan potem">Pomysły na później</p></div><div><h4>Bez numeru wersji i bez obietnic</h4>
+<ul><li><b>Diagnosta obok nawigacji:</b> kilka najważniejszych wartości na ekranie auta, gdy prowadzi Cię mapa.</li><li><b>Większy test:</b> miejsce dla osób, które dziś czekają na swoją kolej.</li><li><b>Kolejne sylwetki</b> według zgłoszeń z formularza.</li></ul></div></article>
+
+<h2 class="dzial">Wydane</h2><p>Wersje, które trafiły do testów w Google Play.</p>
+<article class="wyd" id="v065"><div><h3>0.6.5</h3><p class="kiedy">26 grudnia 2026</p><p class="stan teraz">Aktualna u testerów</p></div><div><h4>Hologram dla wszystkich</h4>
+<img class="duze" src="auta/a4-b9-allroad-przed.webp" alt="Audi A4 allroad narysowane świetlną siatką" loading="lazy" width="1180" height="640">
+<ul><li><b>Pulpit „Hologram”</b> trafił do testerów: rysunek Twojego auta, na którym świeci to, o czym mówi Diagnosta.</li><li><b>Skaner w grillu</b> pracuje cały czas, a gdy auto mówi, rozświetla się na całej szerokości.</li><li><b>Śnieżynka z temperaturą,</b> gdy na drodze może być ślisko.</li><li><b>Tryb lekki</b> bez ruchomych efektów, gdyby ekran w aucie się przycinał.</li></ul></div></article>
+<article class="wyd" id="v064"><div><h3>0.6.4</h3><p class="kiedy">26 grudnia 2026</p><p class="stan" style="color:var(--cichy)">Tylko w aucie autora</p></div><div><h4>Pierwsza jazda z Hologramem</h4>
+<ul><li><b>Nowy wygląd</b> zastąpił wszystkie poprzednie pulpity.</li><li><b>Wybór nadwozia i przodu auta,</b> żeby rysunek pasował do Twojego.</li><li><b>Nowe menu</b> w telefonie.</li><li><b>Poprawiony fałszywy alarm</b> „Nie ładuję akumulatora”, zgłoszony przez testera.</li></ul></div></article>
+<article class="wyd" id="v063"><div><h3>0.6.3</h3><p class="kiedy">23 grudnia 2026</p></div><div><h4>Dwa sposoby mówienia</h4>
+<ul><li><b>Auto-partner</b> mówi z humorem, <b>Rzeczowy</b> krótko i konkretnie. Oba mają nagrany głos.</li><li><b>Prostsza zakładka „Głos”:</b> wybierasz ton i od razu słuchasz próbki.</li><li><b>Łatwiejszy wybór adaptera</b> i drobne poprawki połączenia oraz Serwisu.</li></ul>
+<p class="uw">Numer 0.6.2 pominąłem. Jego zmiany weszły do 0.6.3.</p></div></article>
+<article class="wyd" id="v061"><div><h3>0.6.1</h3><p class="kiedy">23 grudnia 2026</p></div><div><h4>Pierwsza wersja dla testerów z różnymi autami</h4>
+<ul><li><b>Dane mojego auta:</b> podajesz silnik, bak i spalanie, a aplikacja dopasowuje odczyty.</li><li><b>Więcej adapterów:</b> także V-LINK, iCar, vLinker i OBDLink CX. Nie wszystkie są sprawdzone w aucie.</li><li><b>Licznik z auta:</b> jeśli auto go podaje, przebieg trafia do Serwisu po Twoim potwierdzeniu.</li><li><b>„Zgłoś problem lub pomysł”</b> w Ustawieniach.</li></ul></div></article>
+<article class="wyd" id="v060"><div><h3>0.6.0</h3><p class="kiedy">Grudzień 2026</p></div><div><h4>Pewniejsze dane</h4>
+<ul><li><b>Kontrola jakości odczytów:</b> stara lub urwana wartość nie może już wywołać ostrzeżenia.</li><li><b>Ostrzeżenie o ładowaniu</b> tylko wtedy, gdy aplikacja ma świeże dane i wie, że silnik pracuje.</li></ul></div></article>
+<article class="wyd" id="v05"><div><h3>0.5</h3><p class="kiedy">Od końca listopada do połowy grudnia 2026</p></div><div><h4>Próby w jednym Audi A4 allroad</h4>
+<ul><li><b>Pulpit w Android Auto,</b> na początku w stylu retro.</li><li><b>Ostrzeżenia o fotoradarach,</b> także za łukiem drogi.</li><li><b>Filtr spalin:</b> wykrywanie wypalania i nowe odczyty ze sterownika.</li><li><b>Podsumowanie jazdy</b> i zapis danych o pracy podzespołów.</li><li><b>Akumulator:</b> pomiar rozruchu i data wymiany.</li></ul></div></article>
+<article class="wyd" id="v04"><div><h3>0.4</h3><p class="kiedy">Listopad 2026</p></div><div><h4>Auto zaczęło mówić</h4>
+<ul><li><b>Pierwsze komunikaty głosowe</b> po polsku, z powitaniem po uruchomieniu.</li><li><b>Połączenie z adapterem</b> i pierwsze odczyty na żywo.</li></ul></div></article>
+
+<h2 class="dzial">Jedno się nie zmienia</h2><p style="color:#d3dce6;max-width:60ch;margin-top:14px">W każdej wersji aplikacja tylko czyta dane. Niczego w aucie nie zmienia, nie kasuje błędów i nie zbiera numeru VIN.</p>
+<div class="start"><a class="guzik" href="index.html#testy">Dołącz do testów</a><a class="guzik pusty" href="mailto:wirtualnydiagnosta@gmail.com">Zgłoś pomysł</a></div>
+</div></main>
+<footer><div class="srodek"><nav aria-label="Stopka"><a href="index.html">Strona główna</a><a href="wersje.html">Wersje i plany</a><a href="aktualnosci.html">Aktualności</a><a href="pytania.html">Pytania i odpowiedzi</a><a href="zasady-testow.html">Zasady testów</a><a href="ograniczenia.html">Ograniczenia</a><a href="dane-i-ai.html">Dane i AI</a><a href="polityka-prywatnosci.html">Polityka prywatności</a><a href="kontakt.html">Kontakt</a></nav><p>© 2026 Daniel Doktorczyk</p></div></footer></body></html>
