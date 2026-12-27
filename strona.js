@@ -123,3 +123,6 @@ if(spokoj)addEventListener('resize',()=>krok(0));}
 {const pod=$('#podpowiedz');const spr=()=>{const reszta=lista.scrollWidth-lista.clientWidth,jest=innerWidth<860&&reszta>8;lista.classList.toggle('wiecej',jest&&lista.scrollLeft<reszta-8);pod.classList.toggle('jest',jest);if(jest)pod.firstChild.textContent=`Przesuń palcem, modeli: ${lista.children.length}`};
 lista.addEventListener('scroll',spr,{passive:true});addEventListener('resize',spr);new MutationObserver(()=>{lista.scrollLeft=0;spr()}).observe(lista,{childList:true});spr();document.fonts?.ready.then(spr);
 if(!spokoj)new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();if(!lista.classList.contains('wiecej')||lista.scrollLeft)return;let ruszyl=false;lista.addEventListener('pointerdown',()=>ruszyl=true,{once:true});lista.style.scrollSnapType='none';setTimeout(()=>{if(!ruszyl)lista.scrollTo({left:72,behavior:'smooth'})},700);setTimeout(()=>{if(!ruszyl)lista.scrollTo({left:0,behavior:'smooth'});},1300);setTimeout(()=>lista.style.scrollSnapType='',1900)},{threshold:.9}).observe(lista)}
+
+// nagranie z auta ma własny dźwięk, więc głos strony wtedy milknie
+$('#nagranie').addEventListener('play',()=>{if(wl)ustawDzwiek(false)});
