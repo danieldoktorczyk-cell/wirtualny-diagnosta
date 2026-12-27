@@ -84,3 +84,28 @@ else(async()=>{
  document.documentElement.classList.add('scena');
  if(film)await graj();else koniecWstepu();requestAnimationFrame(petla)
 })().catch(e=>{console.warn(e);document.documentElement.classList.add('bez-sceny');koniecWstepu()});
+
+// Finał: przód auta w ciemności, światło skanera odsłania karoserię
+{const sek=$('#testy'),pl=$('#final'),x=pl.getContext('2d'),A=1224,B=900,SY=497,SX=[372,852];let w=[],od=0,chce=0,swieci=0,chodzi=false;
+const obr=u=>new Promise((ok,z)=>{const i=new Image;i.onload=()=>ok(i);i.onerror=z;i.src=u});
+const plyta=()=>{const c=document.createElement('canvas');c.width=A*.66|0;c.height=B*.66|0;return c};
+const promien=(k,sx,sy,r,a)=>{const g=k.createRadialGradient(0,0,0,0,0,1);for(const[p,v]of[[0,1],[.25,.72],[.5,.33],[.75,.09],[1,0]])g.addColorStop(p,`rgba(0,0,0,${v*a})`);k.save();k.translate(sx,sy);k.scale(r[0],r[1]);k.fillStyle=g;k.fillRect(-9,-9,18,18);k.restore()};
+const krok=ms=>{if(!chodzi)return;const f=spokoj?9:(ms-od)/1000;const W=pl.clientWidth,H=pl.clientHeight,d=Math.min(devicePixelRatio||1,1.5);if(pl.width!=Math.round(W*d)||pl.height!=Math.round(H*d)){pl.width=Math.round(W*d);pl.height=Math.round(H*d)}
+ const m=sek.querySelector('.garaz'),mh=m.offsetHeight,sz=Math.min(mh*1.22*A/B,W*(W<860?1.12:.74)),k=sz/A,ox=W/2-sz/2,oy=m.offsetTop+mh*.52-B*k*.46;
+ swieci+=((chce?1:0)-swieci)*.07;const sk=gl(.3,1.3,f),faza=spokoj?.5:.5-.5*Math.cos((f-.3)*1.35),px=SX[0]+(SX[1]-SX[0])*faza,zap=gl(3,3.12,f)*(1-.75*gl(3.2,3.3,f)+.75*gl(3.42,3.6,f));
+ x.setTransform(d,0,0,d,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1;x.fillStyle='#000';x.fillRect(0,0,W,H);x.translate(ox,oy);x.scale(k,k);x.globalCompositeOperation='lighter';
+ // odblask na podłodze
+ const p=x.createRadialGradient(0,0,0,0,0,1);p.addColorStop(0,'rgba(190,14,10,.34)');p.addColorStop(.5,'rgba(120,6,5,.11)');p.addColorStop(1,'rgba(0,0,0,0)');x.save();x.globalAlpha=sk;x.translate(A/2+(px-A/2)*.5,842);x.scale(700,64);x.fillStyle=p;x.fillRect(-1,-1,2,2);x.restore();
+ if(w.length){const[sw,ko,le,cz,rob]=w;x.globalAlpha=gl(.9,3,f)*.85;x.drawImage(ko,0,0,A,B);
+  const q=rob.getContext('2d'),s=rob.width/A;for(const[co,r,a]of[[cz,[430,300],1],[sw,[620,430],.2+.55*swieci]]){q.globalCompositeOperation='copy';q.drawImage(co,0,0,rob.width,rob.height);q.globalCompositeOperation='destination-in';q.setTransform(s,0,0,s,0,0);promien(q,px,SY,co==sw&&swieci>.02?[r[0]*(1+swieci),r[1]*(1+swieci)]:r,1);q.setTransform(1,0,0,1,0,0);x.globalAlpha=sk*a;x.drawImage(rob,0,0,A,B)}
+  x.globalAlpha=zap*(.42+.58*swieci);x.drawImage(le,0,0,A,B);
+  for(const lx of[250,974]){const g=x.createRadialGradient(lx,408,0,lx,408,230);g.addColorStop(0,'rgba(150,185,235,.34)');g.addColorStop(1,'rgba(0,0,0,0)');x.globalAlpha=zap*(.3+.7*swieci);x.fillStyle=g;x.fillRect(lx-230,178,460,460)}}
+ // skaner: ostry punkt, smuga i poświata
+ const kier=Math.sign(Math.sin((f-.3)*1.35))||1;x.globalAlpha=sk;for(const[dx,rx,ry,c]of[[0,150,46,'255,26,18,.55'],[-kier*46,120,7,'255,40,30,.75'],[0,64,6,'255,120,105,1'],[0,34,3,'255,240,235,1']]){const g=x.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,`rgba(${c})`);g.addColorStop(1,'rgba(255,0,0,0)');x.save();x.translate(px+dx,SY);x.scale(rx,ry);x.fillStyle=g;x.fillRect(-1,-1,2,2);x.restore()}
+ if(!spokoj)requestAnimationFrame(krok)};
+if(!spokoj)sek.classList.add('czeka');
+const cta=sek.querySelector('.cta');for(const[z,v]of[['pointerenter',1],['focus',1],['pointerleave',0],['blur',0]])cta.addEventListener(z,()=>{chce=v});
+let gotowe=null;const wczytaj=()=>gotowe??=Promise.all(['swiatlo','kontur','led'].map(n=>obr(`img/przod-${n}.webp`))).then(o=>{const c=plyta(),q=c.getContext('2d');q.drawImage(o[0],0,0,c.width,c.height);q.globalCompositeOperation='multiply';q.fillStyle='#ff2a20';q.fillRect(0,0,c.width,c.height);w=[...o,c,plyta()];if(spokoj&&chodzi)krok(0)}).catch(()=>{});
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){wczytaj();o.disconnect()}},{rootMargin:'900px'}).observe(sek);
+new IntersectionObserver(e=>{const v=e[0];if(v.intersectionRatio>.35&&sek.classList.contains('czeka')){sek.classList.remove('czeka');od=performance.now()}const byl=chodzi;chodzi=v.isIntersecting&&!sek.classList.contains('czeka');if(chodzi&&!byl){if(!od)od=performance.now();requestAnimationFrame(krok)}},{threshold:[0,.1,.36,.6]}).observe(sek);
+if(spokoj)addEventListener('resize',()=>krok(0));}
