@@ -35,7 +35,7 @@ kroki.forEach((k,i)=>k.querySelector('button').onclick=()=>{if(!wl)ustawDzwiek(t
 // Wybór auta
 let marka='Audi',wybrane=MOJE,sc=null,naScenie=null,zajete=false,zapas={};
 const lista=$('#modele'),marki=$('#marki');
-const opis=a=>{$('#nazwa').textContent=marka+' '+a[1];$('#lata').textContent=a[2];$('#st-rys').textContent=a[3]==w?'Gotowa, jest w aplikacji':'Gotowa, wejdzie w następnej wersji';$('#st-diag').textContent=/^a4-b9/.test(a[0])?'Potwierdzona dla 2.0 TDI z kodem DETA. Inne silniki: podstawowe odczyty, bez ocen i porad':a[3]==w?'Podstawowe odczyty, bez pełnych ocen. Sprawdzamy z testerami':'Jeszcze niepotwierdzona. Zaczniemy od podstawowych odczytów'};
+const opis=a=>{$('#nazwa').textContent=marka+' '+a[1];$('#lata').textContent=a[2];$('#st-rys').textContent=a[3]==w?'Gotowa, jest w aplikacji':'Gotowa, wejdzie w następnej wersji';$('#st-diag').textContent=/^a4-b9/.test(a[0])?'Potwierdzona dla 2.0 TDI z kodem DETA. Inne silniki: na razie podstawowe odczyty, oceny i porady wkrótce':a[3]==w?'Podstawowe odczyty, bez pełnych ocen. Sprawdzamy z testerami':'Jeszcze niepotwierdzona. Zaczniemy od podstawowych odczytów'};
 const pokaz=async a=>{wybrane=a;opis(a);$$('#modele button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id==a[0]));$('#zapas').src=`auta/${a[0]}.webp`;if(sc)await naScene(a)};
 const naScene=async a=>{if(naScenie==a[0])return;const cel=a[0];const img=await(zapas[cel]??=sc.obraz(`auta/${cel}.webp`));if(zajete||cel==naScenie)return;const pierwszy=!naScenie;naScenie=cel;sc.auto(img,a[4],pierwszy||spokoj);if(!pierwszy&&!spokoj){zajete=true;morfOd=performance.now()}};
 let morfOd=0;
