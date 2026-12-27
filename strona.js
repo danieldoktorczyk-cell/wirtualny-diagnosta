@@ -1,0 +1,86 @@
+import{zrobScene}from'./scena.js';
+// Tu zmienia się przycisk: dziś zapisy do testów, później link do Google Play.
+const CTA={tekst:'Dołącz do testów',adres:'https://docs.google.com/forms/d/e/1FAIpQLScW7yVe90NOPcEbNRKbeGc1a7KiQBlpETl7cpp9iKb1pnZUFg/viewform'};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$$('.cta').forEach(a=>{a.textContent=CTA.tekst;a.href=CTA.adres});
+const spokoj=matchMedia('(prefers-reduced-motion:reduce)').matches,tel=innerWidth<760,kl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),gl=(a,b,v)=>{v=kl((v-a)/(b-a));return v*v*(3-2*v)},po=(a,b,m)=>a+(b-a)*m;
+
+// Dane sylwetek: [id, nazwa, nadwozie, wersja, skaner w kadrze źródłowym]
+const w='W aplikacji',n='W następnej wersji';
+const AUTA={Audi:[
+['a4-b9-allroad-przed','A4 allroad B9','2016–2019',w,[[208,616],[524,611]]],['a4-b9-allroad-po','A4 allroad B9','od 2019',w,[[208,617],[545,613]]],['a4-b9-avant-przed','A4 Avant B9','2015–2019',w,[[198,626],[524,621]]],['a4-b9-avant-po','A4 Avant B9','od 2019',w,[[206,627],[550,623]]],['a4-b9-sedan-przed','A4 B9','2015–2019',w,[[198,626],[524,621]]],['a4-b9-sedan-po','A4 B9','od 2019',w,[[206,627],[550,623]]],
+['a5-f5-sportback-przed','A5 Sportback F5','do 2019',w,[[210,637],[568,637]]],['a5-f5-coupe-przed','A5 Coupé F5','do 2019',w,[[210,637],[568,637]]],['a5-f5-cabriolet-przed','A5 Cabriolet F5','do 2019',w,[[210,637],[568,637]]],['q5-fy-przed','Q5 FY','2017–2020',w,[[205,565],[560,565]]],
+['a4-b8-avant-po','A4 Avant B8','2012–2015',n,[[258,626],[526,621]]],['a4-b8-sedan-po','A4 B8','2012–2015',n,[[258,626],[526,621]]],['a4-b8-allroad-po','A4 allroad B8','2012–2015',n,[[258,600],[526,595]]],['a6-c8-avant-przed','A6 Avant C8','2018–2023',n,[[196,644],[548,638]]],['a6-c8-sedan-przed','A6 C8','2018–2023',n,[[196,644],[548,638]]],['a6-c8-allroad-przed','A6 allroad C8','2018–2023',n,[[196,618],[548,612]]],['audi-q3-f3','Q3 F3','2018–2024',n,[[202,562],[588,562]]],['audi-s6-c8-avant-po','S6 Avant C8','2023–2025',n,[[196,644],[572,638]]],['audi-rs3-8v-sportback-po','RS3 Sportback 8V','2017–2020',n,[[238,644],[556,638]]],['audi-rs3-8v-sedan-po','RS3 8V','2017–2020',n,[[238,644],[556,638]]]],
+Volkswagen:[['vw-golf-vii-hatchback-przed','Golf VII','przed liftingiem',n,[[265,537],[530,535]]],['vw-passat-b8-variant-przed','Passat Variant B8','przed liftingiem',n,[[265,556],[575,554]]],['vw-passat-b8-sedan-przed','Passat B8','przed liftingiem',n,[[265,556],[575,554]]],['vw-tiguan-allspace-przed','Tiguan Allspace','2017–2021',n,[[228,488],[558,488]]]],
+'Škoda':[['skoda-octavia-iii-combi-przed','Octavia III Combi','przed liftingiem',n,[[290,556],[545,550]]],['skoda-octavia-iii-liftback-przed','Octavia III','przed liftingiem',n,[[290,556],[545,550]]],['skoda-superb-iii-combi-przed','Superb III Combi','przed liftingiem',n,[[312,568],[552,566]]],['skoda-superb-iii-liftback-przed','Superb III','przed liftingiem',n,[[312,568],[552,566]]]],
+SEAT:[['seat-leon-iii-hatchback-przed','Leon III','przed liftingiem',n,[[345,567],[530,565]]]]};
+const MOJE=AUTA.Audi[0];
+
+// Dźwięk: oryginalne nagrania, skaner reaguje na ich głośność
+let ac,an,bufor={},gra=null,wl=false,probki;
+const zaladuj=async k=>bufor[k]??=fetch(`glos/${k}.mp3`).then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b));
+const ustawDzwiek=v=>{wl=v;if(v&&!ac){ac=new(window.AudioContext||webkitAudioContext);an=ac.createAnalyser();an.fftSize=512;probki=new Uint8Array(512);an.connect(ac.destination)}ac?.resume();if(!v)stop();$$('.dzwiek').forEach(b=>{b.setAttribute('aria-pressed',v);b.textContent=v?'Wyłącz dźwięk':'Włącz dźwięk'})};
+const stop=()=>{try{gra?.stop()}catch{}gra=null};
+const mow=async k=>{if(!wl)return;stop();const zn=gra={stop(){}};try{const b=await zaladuj(k);if(gra!==zn)return;const s=ac.createBufferSource();s.buffer=b;s.connect(an);s.onended=()=>{if(gra===s)gra=null};s.start();gra=s}catch(e){gra=null;console.warn('Nagranie',e)}};
+$$('.dzwiek').forEach(b=>b.onclick=()=>{ustawDzwiek(!wl);if(wl)mow(widok=='holo'?STANY[stan].glos:'rozgrzany')});
+
+// Cztery stany z aplikacji. Liczby są symulacją.
+const STANY=[{glos:'rozgrzewam',cz:[1,0,0],plyn:[46,71],olej:[32,58],sadza:[22,22],k:'#46beff'},{glos:'rozgrzany',cz:[0,0,0],plyn:[82,88],olej:[78,90],sadza:[22,22],k:'#f2f6fb'},{glos:'dpf-start',cz:[0,1,0],plyn:[88,89],olej:[92,97],sadza:[22,7],k:'#ff9a1f'},{glos:'dpf-koniec',cz:[0,0,0],plyn:[89,88],olej:[97,92],sadza:[6,6],k:'#f2f6fb'}];
+let czeka=0,stan=0,odStanu=0,widok='start';
+const kroki=$$('.krok'),holo=$('#hologram'),lik={plyn:$('#plyn'),olej:$('#olej'),sadza:$('#sadza')},luki={plyn:$('#l-plyn'),olej:$('#l-olej')},slup=$('#slup');
+slup.innerHTML='<i></i>'.repeat(10);
+const wejdz=i=>{stan=i;odStanu=performance.now();kroki.forEach((k,j)=>{k.classList.toggle('on',i==j)});holo.style.setProperty('--k',STANY[i].k);stop();clearTimeout(czeka);czeka=setTimeout(()=>{if(widok=='holo'&&stan==i)mow(STANY[i].glos)},450)};
+kroki.forEach((k,i)=>k.querySelector('button').onclick=()=>{if(!wl)ustawDzwiek(true);odStanu=performance.now();mow(STANY[i].glos)});
+
+// Wybór auta
+let marka='Audi',wybrane=MOJE,sc=null,naScenie=null,zajete=false,zapas={};
+const lista=$('#modele'),marki=$('#marki');
+const opis=a=>{$('#nazwa').textContent=marka+' '+a[1];$('#lata').textContent=a[2];$('#st-rys').textContent=a[3]==w?'Gotowa, jest w aplikacji':'Gotowa, wejdzie w następnej wersji';$('#st-diag').textContent=/^a4-b9/.test(a[0])?'Potwierdzona dla 2.0 TDI z kodem DETA. Inne silniki: podstawowe odczyty, bez ocen i porad':a[3]==w?'Podstawowe odczyty, bez pełnych ocen. Sprawdzamy z testerami':'Jeszcze niepotwierdzona. Zaczniemy od podstawowych odczytów'};
+const pokaz=async a=>{wybrane=a;opis(a);$$('#modele button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id==a[0]));$('#zapas').src=`auta/${a[0]}.webp`;if(sc)await naScene(a)};
+const naScene=async a=>{if(naScenie==a[0])return;const cel=a[0];const img=await(zapas[cel]??=sc.obraz(`auta/${cel}.webp`));if(zajete||cel==naScenie)return;const pierwszy=!naScenie;naScenie=cel;sc.auto(img,a[4],pierwszy||spokoj);if(!pierwszy&&!spokoj){zajete=true;morfOd=performance.now()}};
+let morfOd=0;
+const modele=()=>{lista.replaceChildren(...AUTA[marka].map(a=>{const b=document.createElement('button');b.type='button';b.dataset.id=a[0];b.append(a[1]);const s=document.createElement('small');s.textContent=a[2];b.append(s);b.onclick=()=>pokaz(a);return b}))};
+Object.keys(AUTA).forEach(m=>{const b=document.createElement('button');b.type='button';b.textContent=m;b.onclick=()=>{marka=m;$$('#marki button').forEach(x=>x.setAttribute('aria-pressed',x==b));modele();pokaz(AUTA[m][0])};b.setAttribute('aria-pressed',m==marka);marki.append(b)});
+modele();opis(MOJE);lista.firstChild.setAttribute('aria-pressed',true);
+
+// Wykresy z przykładowego raportu (dane zmyślone)
+{const K=[9.3,9.8,11,12,12.6,13.2,14,4,5,5.8,6.2,6.6,7,8];$('#dpf').innerHTML=K.map((v,i)=>`<div class="${i==7?'czysty':''}"><b style="height:${v/16*100}%;transition-delay:${i*45}ms"></b><span>${(i%3==0&&i!=6)||i==7?i+1:''}</span></div>`).join('');
+const kr=(T,s,m)=>{let d='';for(let x=0;x<=m;x+=1){const t=s+(89-s)*(1-Math.exp(-x/T));d+=(x?'L':'M')+(40+x*13.2).toFixed(1)+' '+(210-t*2).toFixed(1)}return d};
+$('#temp').innerHTML=[0,40,80].map(t=>`<line x1="40" x2="568" y1="${210-t*2}" y2="${210-t*2}" class="${t==80?'prog':''}"/><text x="32" y="${215-t*2}" text-anchor="end">${t}°</text>`).join('')+[0,10,20,30,40].map(x=>`<text x="${40+x*13.2}" y="234" text-anchor="middle">${x}${x==40?' min':''}</text>`).join('')+[kr(9,4,40),kr(8.2,9,31),kr(7.6,14,22)].map((d,i)=>`<path d="${d}" pathLength="1" style="transition-delay:${i*250}ms"/>`).join('');
+const o=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('widac');o.unobserve(x.target)}}),{threshold:.35});$$('.wykres').forEach(x=>o.observe(x))}
+
+// Scena
+const plotno=$('#scena');try{sc=zrobScene(plotno,tel||(navigator.hardwareConcurrency||8)<=4)}catch(e){console.warn(e)}
+const CZAS=10.6;let t0=null,koniec=true,cx=0,cy=0,cw=0,poziom=0;
+const start=$('#start');const koniecWstepu=()=>{koniec=true;start.classList.add('gotowe');start.classList.remove('film');try{sessionStorage.wd=1}catch{}};
+$('#pomin').onclick=koniecWstepu;
+if(!sc){document.documentElement.classList.add('bez-sceny');koniecWstepu()}
+else(async()=>{
+ const S=sc.S;sc.rozmiar();addEventListener('resize',()=>sc.rozmiar());
+ const cel=()=>{const W=innerWidth,H=innerHeight,waski=W<860,lez=waski&&W>H*1.25;const r=holo.getBoundingClientRect(),a=$('#auto').getBoundingClientRect();
+  const P={start:lez?[W*.73,H*.56,Math.min(W*.56,H*1.3)]:waski?[W*.5,H*.50,Math.min(W*1.12,H*.9)]:[W*.685,H*.50,Math.min(W*.68,H*1.3)],holo:waski?[W*.5,H*.34,Math.min(W*1.08,H*.78)]:[W*.69,H*.42,Math.min(W*.64,H*1.15)],auto:waski?[W*.5,H*.32,Math.min(W*1.06,H*.72)]:[W*.69,H*.42,Math.min(W*.64,H*1.15)]};
+  const h=kl(1-r.top/H),u=kl(1-a.top/H);const m=(x,y,v)=>x.map((q,i)=>po(q,y[i],v*v*(3-2*v)));let p=m(P.start,P.holo,h);if(u>0)p=m(P.holo,P.auto,u);
+  widok=u>.5?'auto':h>.5?'holo':'start';return[p,a]};
+ let film=false;try{film=!spokoj&&!sessionStorage.wd&&scrollY<40}catch{film=!spokoj}
+ // Nagranie studyjne auta; gdy nie wczyta się w 3 s albo przeglądarka go nie puści, wstęp gra ze zdjęcia.
+ let kino=null,ruszylo=false;const wezKino=()=>new Promise(ok=>{const v=kino||document.createElement('video');if(kino&&v.currentTime==0)return ok(v);v.muted=true;v.playsInline=true;v.preload='auto';v.src='film/hero.mp4';const t=setTimeout(()=>ok(null),3000);v.onloadeddata=()=>{clearTimeout(t);kino=v;ok(v)};v.onerror=()=>{clearTimeout(t);ok(null)};v.load()});
+ const graj=async()=>{const[f,l,v]=await Promise.all([sc.obraz('img/foto.webp'),sc.obraz('img/swiatla.webp'),wezKino()]);sc.zdjecie(f,l);ruszylo=false;S.film=v?1:0;if(v){v.pause();sc.nagranie(v)}S.skan=0;S.lampy=0;t0=performance.now();koniec=false;start.classList.remove('gotowe');start.dataset.akt=0;start.classList.add('film')};
+ $('#powtorz').onclick=()=>{scrollTo({top:0,behavior:'instant'});graj()};
+ const petla=ms=>{requestAnimationFrame(petla);const t=ms/1000;const[p,a]=cel();const doly=a.bottom;plotno.style.visibility=doly<-20?'hidden':'visible';if(doly<-20||document.hidden)return;
+  const plynnie=spokoj?1:.12;cx=cx?po(cx,p[0],plynnie):p[0];cy=cy?po(cy,p[1],plynnie):p[1];cw=cw?po(cw,p[2],plynnie):p[2];S.srodek=[cx,cy+Math.min(0,doly-innerHeight)];S.szer=cw;
+  if(gra&&an){an.getByteTimeDomainData(probki);let s=0;for(const v of probki)s+=(v-128)**2;poziom=po(poziom,kl(Math.sqrt(s/512)/34),.35)}else poziom=po(poziom,0,.15);
+  S.glos=poziom;S.mowi=po(S.mowi,gra?1:0,.15);
+  let cz=[0,0,0];
+  if(!koniec){const f=(ms-t0)/1000;S.wstep=1;if(S.film&&!ruszylo&&f>.9){ruszylo=true;kino.play().catch(()=>S.film=0)}S.skan=gl(.2,1.2,f);const zap=gl(1.5,1.62,f)*(1-.8*gl(1.72,1.84,f)+.8*gl(1.95,2.15,f));S.led=zap;S.lampy=zap*.38*(1-gl(7.4,8.6,f)*.7);S.pas=po(-.5,1.75,gl(2.2,5.2,f));S.foto=gl(2.6,4.7,f)*.92;S.wiazka=po(-.25,1.3,kl((f-5)/2.9));S.moc=1;cz[0]=gl(7.9,8.6,f)*(1-gl(9.6,10.6,f));start.dataset.akt=f<6.4?1:2;if(f>CZAS)koniecWstepu();if(scrollY>innerHeight*.6)koniecWstepu()}
+  else{S.wstep=0;S.skan=po(S.skan,1,.1);S.lampy=po(S.lampy,.1,.05);
+   if(widok=='holo'){const r=holo.getBoundingClientRect();const i=kl(Math.floor(-r.top/(r.height-innerHeight)*4),0,3);if(i!=stan||!holo.classList.contains('zyje')){holo.classList.add('zyje');wejdz(i)}
+    const z=STANY[stan],e=1-Math.exp(-(ms-odStanu)/2600);cz=naScenie==MOJE[0]?z.cz:cz;for(const k in lik)lik[k].textContent=Math.round(po(z[k][0],z[k][1],e));for(const k in luki)luki[k].style.strokeDashoffset=1-kl(po(z[k][0],z[k][1],e)/120);const s=Math.round(po(z.sadza[0],z.sadza[1],e)/2.6);[...slup.children].forEach((x,j)=>x.className=j<s?'on':'')}
+   else{if(holo.classList.contains('zyje')){holo.classList.remove('zyje');stop()}}
+   if(widok!='auto')naScene(MOJE);else if(naScenie!=wybrane[0])naScene(wybrane)}
+  S.czesci=S.czesci.map((v,i)=>po(v,cz[i],.06));
+  if(zajete){S.morf=kl((ms-morfOd)/1700);if(S.morf>=1)zajete=false}
+  sc.rysuj(spokoj?1.65:t)};
+ const[img,cz]=await Promise.all([sc.obraz(`auta/${MOJE[0]}.webp`),sc.obraz('img/podzespoly.webp')]);zapas[MOJE[0]]=Promise.resolve(img);sc.czesci(cz);await naScene(MOJE);
+ document.documentElement.classList.add('scena');
+ if(film)await graj();else koniecWstepu();requestAnimationFrame(petla)
+})().catch(e=>{console.warn(e);document.documentElement.classList.add('bez-sceny');koniecWstepu()});
