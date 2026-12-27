@@ -51,7 +51,7 @@ const o=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.
 
 // Scena
 const plotno=$('#scena');try{sc=zrobScene(plotno,tel||(navigator.hardwareConcurrency||8)<=4)}catch(e){console.warn(e)}
-const CZAS=11.8;let t0=null,koniec=true,cx=0,cy=0,cw=0,poziom=0;
+const CZAS=10.8;let t0=null,koniec=true,cx=0,cy=0,cw=0,poziom=0;
 const start=$('#start');const koniecWstepu=()=>{koniec=true;start.classList.add('gotowe');start.classList.remove('film');};
 $('#pomin').onclick=koniecWstepu;
 if(!sc){document.documentElement.classList.add('bez-sceny');koniecWstepu()}
@@ -83,7 +83,7 @@ else(async()=>{
   if(gra&&an){an.getByteTimeDomainData(probki);let s=0;for(const v of probki)s+=(v-128)**2;poziom=po(poziom,kl(Math.sqrt(s/512)/34),.35)}else poziom=po(poziom,0,.15);
   S.glos=poziom;S.mowi=po(S.mowi,gra?1:0,.15);
   let cz=[0,0,0];
-  if(!koniec){const f=(ms-t0)/1000;S.wstep=1;if(S.film&&!ruszylo&&f>.9){ruszylo=true;kino.play().catch(()=>S.film=0)}if(S.film){if(ruszylo&&!odKina&&kino.currentTime>.03)odKina=ms;S.film=1+(odKina?gl(0,250,ms-odKina):0);if(ruszylo&&!odKina&&f>2.8)S.film=0}S.skan=gl(.2,1.2,f);const zap=gl(1.5,1.62,f)*(1-.8*gl(1.72,1.84,f)+.8*gl(1.95,2.15,f));S.led=zap;S.lampy=zap*.38*(1-gl(7.4,8.6,f)*.7);S.pas=po(-.5,1.75,gl(2.2,5.2,f));S.foto=gl(2.6,4.7,f)*.92;S.wiazka=po(-.25,1.3,kl((f-5)/2.9));S.moc=1;cz[0]=gl(7.9,8.6,f)*(1-gl(9.6,10.6,f));start.dataset.akt=f<6.3?1:f<7.4?0:f<10?2:3;const m=gl(7.6,7.9,f)*(1-gl(9.3,9.8,f));if(m>0){S.mowi=Math.max(S.mowi,m);S.glos=Math.max(S.glos,m*(.3+.45*Math.abs(Math.sin(f*9.1)*Math.sin(f*4.3+1))))}if(f>CZAS)koniecWstepu();if(scrollY>innerHeight*.6)koniecWstepu()}
+  if(!koniec){const f=(ms-t0)/1000;S.wstep=1;if(S.film&&!ruszylo&&f>.9){ruszylo=true;kino.play().catch(()=>S.film=0)}if(S.film){if(ruszylo&&!odKina&&kino.currentTime>.03)odKina=ms;S.film=1+(odKina?gl(0,250,ms-odKina):0);if(ruszylo&&!odKina&&f>2.8)S.film=0}S.skan=gl(.2,1.2,f);const zap=gl(1.5,1.62,f)*(1-.8*gl(1.72,1.84,f)+.8*gl(1.95,2.15,f));S.led=zap;S.lampy=zap*.38*(1-gl(7.4,8.6,f)*.7);S.pas=po(-.5,1.75,gl(2.2,5.2,f));S.foto=gl(2.6,4.7,f)*.92;S.wiazka=po(-.25,1.3,kl((f-5)/3.4));S.moc=1;cz[0]=gl(8.1,8.8,f)*(1-gl(9.8,10.8,f));start.dataset.akt=f<4.5?1:f<5?0:f<7.7?2:3;const m=gl(5.3,5.6,f)*(1-gl(7.3,7.8,f));if(m>0){S.mowi=Math.max(S.mowi,m);S.glos=Math.max(S.glos,m*(.3+.45*Math.abs(Math.sin(f*9.1)*Math.sin(f*4.3+1))))}if(f>CZAS)koniecWstepu();if(scrollY>innerHeight*.6)koniecWstepu()}
   else{S.wstep=0;S.skan=po(S.skan,1,.1);S.lampy=po(S.lampy,.1,.05);
    if(widok=='holo'){const r=holo.getBoundingClientRect();const i=kl(Math.floor(-r.top/(r.height-innerHeight)*4),0,3);if(i!=stan||!holo.classList.contains('zyje')){holo.classList.add('zyje');wejdz(i)}
     const z=STANY[stan],e=1-Math.exp(-(ms-odStanu)/2600);cz=naScenie==MOJE[0]?z.cz:cz;for(const k in lik)lik[k].textContent=Math.round(po(z[k][0],z[k][1],e));for(const k in luki)luki[k].style.strokeDashoffset=1-kl(po(z[k][0],z[k][1],e)/120);const s=Math.round(po(z.sadza[0],z.sadza[1],e)/2.6);[...slup.children].forEach((x,j)=>x.className=j<s?'on':'')}
