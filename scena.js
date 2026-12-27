@@ -31,7 +31,7 @@ void main(){
   vec3 z=f*(foto*.95+bw*1.5)+vec3(.9,.95,1.)*pow(jas,2.2)*bw*1.6+f*sw*led*.55*(1.-foto*.6);
   vec3 L=texture(tL,uv).rgb*w,Lb=textureLod(tL,uv,3.).rgb+textureLod(tL,uv,5.).rgb*1.6;
   z+=(L*.95+Lb*.5)*led;
-  if(film>.5)z=texture(tV,uv).rgb*w*1.04+Lb*.3*led;       // nagranie studyjne zamiast zdjęcia
+  if(film>.5)z=texture(tV,uv).rgb*w*1.04*(film-1.)+Lb*.3*led;       // nagranie studyjne zamiast zdjęcia
   float tuz=smoothstep(wiazka+.16,wiazka+.0,uv.x-.05*(uv.y-.5));z=mix(z,z*.55+a*vec3(1.,.55,.5)*1.2,tuz*(1.-od)*step(-.1,wiazka));
   c+=z*(1.-od);}
  float bx=(uv.x-wiazka-.05*(uv.y-.5));
@@ -108,7 +108,7 @@ export function zrobScene(plotno,lekko){
   rysuj(t){const u=(X)=>{const w=X.u;gl.useProgram(X.p);gl.uniform2f(w.ekran,W0*dpr,H0*dpr);gl.uniform2f(w.srodek,S.srodek[0]*dpr,S.srodek[1]*dpr);gl.uniform1f(w.szer,S.szer*dpr);for(const k of['morf','wiazka','wstep','lampy','moc','glos','mowi','skan','przygas','foto','pas','led','film'])if(w[k])gl.uniform1f(w[k],S[k]);gl.uniform1f(w.czas,t);if(w.dpr)gl.uniform1f(w.dpr,dpr)};
    if(S.wstep<.5&&tF!==pusty&&S.zwolnij){gl.deleteTexture(tF);gl.deleteTexture(tL);tF=tL=pusty}
    if(S.skA2){const m=S.morf;S.skA=S.skA1.map((v,i)=>v+(S.skA2[i]-v)*m)}
-   if(S.wstep>.5&&S.film&&wid&&wid.readyState>1){gl.activeTexture(gl.TEXTURE0+5);gl.bindTexture(gl.TEXTURE_2D,tV);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,wid)}
+   if(S.wstep>.5&&S.film>1&&wid&&wid.readyState>1){gl.activeTexture(gl.TEXTURE0+5);gl.bindTexture(gl.TEXTURE_2D,tV);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,wid)}
    gl.disable(gl.BLEND);u(Q);gl.uniform3f(Q.u.czesci,...S.czesci);gl.uniform4f(Q.u.skA,...S.skA);[[tA,'tA'],[tB,'tB'],[tP,'tP'],[tF,'tF'],[tL,'tL'],[tV,'tV']].forEach(([x,n],i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,x);gl.uniform1i(Q.u[n],i)});gl.bindVertexArray(vq);gl.drawArrays(gl.TRIANGLES,0,3);
    if(S.wstep>.5||S.morf<1){gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);u(C);gl.bindVertexArray(vc);gl.drawArrays(gl.POINTS,0,N)}}};
 }

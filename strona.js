@@ -1,4 +1,4 @@
-import{zrobScene}from'./scena.js';
+import{zrobScene}from'./scena.js?v=3';
 // Tu zmienia się przycisk: dziś zapisy do testów, później link do Google Play.
 const CTA={tekst:'Dołącz do testów',adres:'https://docs.google.com/forms/d/e/1FAIpQLScW7yVe90NOPcEbNRKbeGc1a7KiQBlpETl7cpp9iKb1pnZUFg/viewform'};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -22,7 +22,7 @@ const zaladuj=async k=>bufor[k]??=fetch(`glos/${k}.mp3`).then(r=>r.arrayBuffer()
 const ustawDzwiek=v=>{wl=v;if(v&&!ac){ac=new(window.AudioContext||webkitAudioContext);an=ac.createAnalyser();an.fftSize=512;probki=new Uint8Array(512);an.connect(ac.destination)}ac?.resume();if(!v)stop();$$('.dzwiek').forEach(b=>{b.setAttribute('aria-pressed',v);b.textContent=v?'Wyłącz dźwięk':'Włącz dźwięk'})};
 const stop=()=>{try{gra?.stop()}catch{}gra=null};
 const mow=async k=>{if(!wl)return;stop();const zn=gra={stop(){}};try{const b=await zaladuj(k);if(gra!==zn)return;const s=ac.createBufferSource();s.buffer=b;s.connect(an);s.onended=()=>{if(gra===s)gra=null};s.start();gra=s}catch(e){gra=null;console.warn('Nagranie',e)}};
-$$('.dzwiek').forEach(b=>b.onclick=()=>{ustawDzwiek(!wl);if(wl)mow(widok=='holo'?STANY[stan].glos:'rozgrzany')});
+$$('.dzwiek').forEach(b=>b.onclick=()=>{ustawDzwiek(!wl);if(wl)mow(widok=='holo'?STANY[stan].glos:$('#start').classList.contains('film')?'rozgrzewam':'rozgrzany')});
 
 // Cztery stany z aplikacji. Liczby są symulacją.
 const STANY=[{glos:'rozgrzewam',cz:[1,0,0],plyn:[46,71],olej:[32,58],sadza:[22,22],k:'#46beff'},{glos:'rozgrzany',cz:[0,0,0],plyn:[82,88],olej:[78,90],sadza:[22,22],k:'#f2f6fb'},{glos:'dpf-start',cz:[0,1,0],plyn:[88,89],olej:[92,97],sadza:[22,7],k:'#ff9a1f'},{glos:'dpf-koniec',cz:[0,0,0],plyn:[89,88],olej:[97,92],sadza:[6,6],k:'#f2f6fb'}];
@@ -57,21 +57,30 @@ $('#pomin').onclick=koniecWstepu;
 if(!sc){document.documentElement.classList.add('bez-sceny');koniecWstepu()}
 else(async()=>{
  const S=sc.S;sc.rozmiar();addEventListener('resize',()=>sc.rozmiar());
- const cel=()=>{const W=innerWidth,H=innerHeight,waski=W<860,lez=waski&&W>H*1.25;const r=holo.getBoundingClientRect(),a=$('#auto').getBoundingClientRect();
-  const P={start:lez?[W*.73,H*.56,Math.min(W*.56,H*1.3)]:waski?[W*.5,H*.50,Math.min(W*1.12,H*.9)]:[W*.685,H*.50,Math.min(W*.68,H*1.3)],holo:waski?[W*.5,H*.34,Math.min(W*1.08,H*.78)]:[W*.69,H*.42,Math.min(W*.64,H*1.15)],auto:waski?[W*.5,H*.32,Math.min(W*1.06,H*.72)]:[W*.69,H*.42,Math.min(W*.64,H*1.15)]};
-  const h=kl(1-r.top/H),u=kl(1-a.top/H);const m=(x,y,v)=>x.map((q,i)=>po(q,y[i],v*v*(3-2*v)));let p=m(P.start,P.holo,h);if(u>0)p=m(P.holo,P.auto,u);
-  widok=u>.5?'auto':h>.5?'holo':'start';return[p,a]};
+ // Na telefonie auto mieści się zawsze w wolnym miejscu między napisami (paski przeglądarki zmieniają wysokość okna).
+ const okno=$('.okno'),sekA=$('#auto'),nagA=$('#auto h2'),tresc=$('#start .tresc'),znika=[tresc,$('#pomin'),$('#powtorz'),$('#cicho'),$('#dalej')],symul=$('.symul');
+ const poz=(e,k)=>{let y=0;while(e&&e!==k){y+=e.offsetTop;e=e.offsetParent}return y};let M=null;
+ const wolne=(W,x,maxW,g,d)=>{const h=Math.min(maxW*.5424,Math.max(60,d-g)/(0.881-0.066)),c=g+(d-g)/2;return[x,c+h*(.5-(0.881+0.066)/2),h/.5424]};
+ const mierz=()=>{const W=innerWidth,H=okno.offsetHeight,lez=W<860&&W>H*1.25;const kr=Math.min(...kroki.map(k=>poz(k,okno)));const l=$('#start .lead'),b=$('#start .marka .rzad'),ml=$('#marki');
+  M={W,H,lez,start:lez?[W*.75,H*.5,Math.min(W*.48,H*1.3)]:wolne(W,W*.5,W*1.12,poz(l,start)+l.offsetHeight+6,poz(b,start)-10),holo:lez?wolne(W,W*.73,W*.56,14,H-112):wolne(W,W*.5,W*1.08,18,kr-14),auto:wolne(W,W*.5,W*1.06,poz(nagA,sekA)+nagA.offsetHeight+6,poz(ml,sekA)-14)}};
+ addEventListener('resize',mierz);document.fonts?.ready.then(mierz);
+ const cel=()=>{const W=innerWidth,H=innerHeight,waski=W<860;if(!M||M.W!=W)mierz();const r=holo.getBoundingClientRect(),a=sekA.getBoundingClientRect();
+  const P=waski?M:{start:[W*.685,H*.50,Math.min(W*.68,H*1.3)],holo:[W*.69,H*.42,Math.min(W*.64,H*1.15)],auto:[W*.69,H*.42,Math.min(W*.64,H*1.15)]};
+  const Hw=waski?M.H:H,h=waski?kl((start.offsetHeight-r.top)/start.offsetHeight):kl(1-r.top/H),u=kl(1-a.top/Hw);const m=(x,y,v)=>x.map((q,i)=>po(q,y[i],v*v*(3-2*v)));let p=m(P.start,P.holo,h);if(u>0)p=m(P.holo,P.auto,u);
+  // napisy, które przy przewijaniu przejechałyby po aucie, gasną wcześniej
+  const o1=1-gl(.03,.15,h),o2=1-gl(.01,.13,u),o3=waski?gl(.8,.97,u):1;for(const e of znika){if(e==tresc&&!waski){e.style.opacity=e.style.pointerEvents='';continue}e.style.opacity=o1<1?o1:'';e.style.pointerEvents=o1<.3?'none':''}const o4=gl(.8,.98,h);symul.style.opacity=o4<1?o4:'';okno.style.opacity=o2<1?o2:'';nagA.style.opacity=o3<1?o3:'';
+  widok=u>.5?'auto':h>.5?'holo':'start';return[p,a,waski?Math.min(0,a.top):Math.min(0,a.bottom-innerHeight)]};
  let film=false;try{film=!spokoj&&!sessionStorage.wd&&scrollY<40}catch{film=!spokoj}
  // Nagranie studyjne auta; gdy nie wczyta się w 3 s albo przeglądarka go nie puści, wstęp gra ze zdjęcia.
- let kino=null,ruszylo=false;const wezKino=()=>new Promise(ok=>{const v=kino||document.createElement('video');if(kino&&v.currentTime==0)return ok(v);v.muted=true;v.playsInline=true;v.preload='auto';v.src='film/hero.mp4';const t=setTimeout(()=>ok(null),3000);v.onloadeddata=()=>{clearTimeout(t);kino=v;ok(v)};v.onerror=()=>{clearTimeout(t);ok(null)};v.load()});
- const graj=async()=>{const[f,l,v]=await Promise.all([sc.obraz('img/foto.webp'),sc.obraz('img/swiatla.webp'),wezKino()]);sc.zdjecie(f,l);ruszylo=false;S.film=v?1:0;if(v){v.pause();sc.nagranie(v)}S.skan=0;S.lampy=0;t0=performance.now();koniec=false;start.classList.remove('gotowe');start.dataset.akt=0;start.classList.add('film')};
- $('#powtorz').onclick=()=>{scrollTo({top:0,behavior:'instant'});graj()};
- const petla=ms=>{requestAnimationFrame(petla);const t=ms/1000;const[p,a]=cel();const doly=a.bottom;plotno.style.visibility=doly<-20?'hidden':'visible';if(doly<-20||document.hidden)return;
-  const plynnie=spokoj?1:.12;cx=cx?po(cx,p[0],plynnie):p[0];cy=cy?po(cy,p[1],plynnie):p[1];cw=cw?po(cw,p[2],plynnie):p[2];S.srodek=[cx,cy+Math.min(0,doly-innerHeight)];S.szer=cw;
+ let kino=null,ruszylo=false,odKina=0,pominiety=false;$('#pomin').addEventListener('click',()=>pominiety=true);if(film){start.classList.add('film');start.dataset.akt=0}const wezKino=()=>new Promise(ok=>{const v=kino||document.createElement('video');if(kino&&v.currentTime==0)return ok(v);v.muted=true;v.playsInline=true;v.preload='auto';v.src='film/hero.mp4';const t=setTimeout(()=>ok(null),3000);v.onloadeddata=()=>{clearTimeout(t);kino=v;ok(v)};v.onerror=()=>{clearTimeout(t);ok(null)};v.load()});
+ const graj=async()=>{const[f,l,v]=await Promise.all([sc.obraz('img/foto.webp'),sc.obraz('img/swiatla.webp'),wezKino()]);if(pominiety){pominiety=false;return}sc.zdjecie(f,l);ruszylo=false;odKina=0;S.film=v?1:0;if(v){v.pause();sc.nagranie(v)}S.skan=0;S.lampy=0;t0=performance.now();koniec=false;start.classList.remove('gotowe');start.dataset.akt=0;start.classList.add('film')};
+ $('#powtorz').onclick=()=>{pominiety=false;scrollTo({top:0,behavior:'instant'});graj()};
+ const petla=ms=>{requestAnimationFrame(petla);const t=ms/1000;const[p,a,zj]=cel();const doly=a.bottom;plotno.style.visibility=doly<-20?'hidden':'visible';if(doly<-20||document.hidden)return;
+  const plynnie=spokoj?1:.12;cx=cx?po(cx,p[0],plynnie):p[0];cy=cy?po(cy,p[1],plynnie):p[1];cw=cw?po(cw,p[2],plynnie):p[2];S.srodek=[cx,cy+zj];S.szer=cw;
   if(gra&&an){an.getByteTimeDomainData(probki);let s=0;for(const v of probki)s+=(v-128)**2;poziom=po(poziom,kl(Math.sqrt(s/512)/34),.35)}else poziom=po(poziom,0,.15);
   S.glos=poziom;S.mowi=po(S.mowi,gra?1:0,.15);
   let cz=[0,0,0];
-  if(!koniec){const f=(ms-t0)/1000;S.wstep=1;if(S.film&&!ruszylo&&f>.9){ruszylo=true;kino.play().catch(()=>S.film=0)}S.skan=gl(.2,1.2,f);const zap=gl(1.5,1.62,f)*(1-.8*gl(1.72,1.84,f)+.8*gl(1.95,2.15,f));S.led=zap;S.lampy=zap*.38*(1-gl(7.4,8.6,f)*.7);S.pas=po(-.5,1.75,gl(2.2,5.2,f));S.foto=gl(2.6,4.7,f)*.92;S.wiazka=po(-.25,1.3,kl((f-5)/2.9));S.moc=1;cz[0]=gl(7.9,8.6,f)*(1-gl(9.6,10.6,f));start.dataset.akt=f<6.4?1:2;if(f>CZAS)koniecWstepu();if(scrollY>innerHeight*.6)koniecWstepu()}
+  if(!koniec){const f=(ms-t0)/1000;S.wstep=1;if(S.film&&!ruszylo&&f>.9){ruszylo=true;kino.play().catch(()=>S.film=0)}if(S.film){if(ruszylo&&!odKina&&kino.currentTime>.03)odKina=ms;S.film=1+(odKina?gl(0,250,ms-odKina):0);if(ruszylo&&!odKina&&f>2.8)S.film=0}S.skan=gl(.2,1.2,f);const zap=gl(1.5,1.62,f)*(1-.8*gl(1.72,1.84,f)+.8*gl(1.95,2.15,f));S.led=zap;S.lampy=zap*.38*(1-gl(7.4,8.6,f)*.7);S.pas=po(-.5,1.75,gl(2.2,5.2,f));S.foto=gl(2.6,4.7,f)*.92;S.wiazka=po(-.25,1.3,kl((f-5)/2.9));S.moc=1;cz[0]=gl(7.9,8.6,f)*(1-gl(9.6,10.6,f));start.dataset.akt=f<6.4?1:2;if(f>CZAS)koniecWstepu();if(scrollY>innerHeight*.6)koniecWstepu()}
   else{S.wstep=0;S.skan=po(S.skan,1,.1);S.lampy=po(S.lampy,.1,.05);
    if(widok=='holo'){const r=holo.getBoundingClientRect();const i=kl(Math.floor(-r.top/(r.height-innerHeight)*4),0,3);if(i!=stan||!holo.classList.contains('zyje')){holo.classList.add('zyje');wejdz(i)}
     const z=STANY[stan],e=1-Math.exp(-(ms-odStanu)/2600);cz=naScenie==MOJE[0]?z.cz:cz;for(const k in lik)lik[k].textContent=Math.round(po(z[k][0],z[k][1],e));for(const k in luki)luki[k].style.strokeDashoffset=1-kl(po(z[k][0],z[k][1],e)/120);const s=Math.round(po(z.sadza[0],z.sadza[1],e)/2.6);[...slup.children].forEach((x,j)=>x.className=j<s?'on':'')}
@@ -109,3 +118,8 @@ let gotowe=null;const wczytaj=()=>gotowe??=Promise.all(['swiatlo','kontur','led'
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){wczytaj();o.disconnect()}},{rootMargin:'900px'}).observe(sek);
 new IntersectionObserver(e=>{const v=e[0];if(v.intersectionRatio>.35&&sek.classList.contains('czeka')){sek.classList.remove('czeka');od=performance.now()}const byl=chodzi;chodzi=v.isIntersecting&&!sek.classList.contains('czeka');if(chodzi&&!byl){if(!od)od=performance.now();requestAnimationFrame(krok)}},{threshold:[0,.1,.36,.6]}).observe(sek);
 if(spokoj)addEventListener('resize',()=>krok(0));}
+
+// Lista modeli na telefonie: zanikający brzeg, podpowiedź i jedno lekkie przesunięcie na zachętę
+{const pod=$('#podpowiedz');const spr=()=>{const reszta=lista.scrollWidth-lista.clientWidth,jest=innerWidth<860&&reszta>8;lista.classList.toggle('wiecej',jest&&lista.scrollLeft<reszta-8);pod.classList.toggle('jest',jest);if(jest)pod.firstChild.textContent=`Przesuń palcem, modeli: ${lista.children.length}`};
+lista.addEventListener('scroll',spr,{passive:true});addEventListener('resize',spr);new MutationObserver(()=>{lista.scrollLeft=0;spr()}).observe(lista,{childList:true});spr();document.fonts?.ready.then(spr);
+if(!spokoj)new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();if(!lista.classList.contains('wiecej')||lista.scrollLeft)return;let ruszyl=false;lista.addEventListener('pointerdown',()=>ruszyl=true,{once:true});lista.style.scrollSnapType='none';setTimeout(()=>{if(!ruszyl)lista.scrollTo({left:72,behavior:'smooth'})},700);setTimeout(()=>{if(!ruszyl)lista.scrollTo({left:0,behavior:'smooth'});},1300);setTimeout(()=>lista.style.scrollSnapType='',1900)},{threshold:.9}).observe(lista)}
