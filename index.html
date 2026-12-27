@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Aplikacja na Androida, która czyta dane z Twojego auta przez OBD2 i mówi po polsku, co się dzieje. Wiedz wcześniej niż kontrolka.">
 <meta name="theme-color" content="#000000"><link rel="icon" href="ikona.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="auta/a4-b9-allroad-przed.webp"><link rel="stylesheet" href="styl.css?v=4"></head><body>
+<link rel="preload" as="image" href="auta/a4-b9-allroad-przed.webp"><link rel="stylesheet" href="styl.css?v=5"></head><body>
 <style>
 #scena{position:fixed;inset:0;width:100%;height:100lvh;z-index:0;pointer-events:none;opacity:0;transition:opacity .3s}.scena #scena{opacity:1}
 header{position:absolute;inset:0 0 auto;z-index:3}main,footer{position:relative;z-index:1}.pelne{background:var(--tlo);position:relative}
@@ -42,10 +42,10 @@ header{position:absolute;inset:0 0 auto;z-index:3}main,footer{position:relative;
 @media(max-width:860px) and (min-aspect-ratio:5/4){.krok{bottom:auto;top:20px;right:auto;width:42vw}.krok h2{font-size:26px}.krok blockquote{font-size:17px;margin:8px 0 12px}.hud{bottom:26px;left:20px;right:20px;justify-content:start;gap:34px}.zegar{width:80px}.symul{bottom:8px}}
 </style>
 <section id="hologram" aria-label="Jak mówi Diagnosta"><div class="okno">
-<article class="krok on"><h2>Jeszcze się rozgrzewam</h2><blockquote>„Jeszcze się rozgrzewam. Daj mi kilka minut spokojnej jazdy.”</blockquote><button class="guzik pusty" type="button">Posłuchaj</button></article>
-<article class="krok"><h2>Jestem rozgrzany</h2><blockquote>„Jestem rozgrzany. Teraz możesz na mnie w pełni liczyć.”</blockquote><button class="guzik pusty" type="button">Posłuchaj</button></article>
-<article class="krok"><h2>Trwa wypalanie DPF</h2><blockquote>„Zaczynam czyścić filtr spalin. Pojedźmy jeszcze kilkanaście minut, nie gaś mnie teraz.”</blockquote><button class="guzik pusty" type="button">Posłuchaj</button></article>
-<article class="krok"><h2>Filtr czysty</h2><blockquote>„Filtr czysty. Od razu lepiej się oddycha.”</blockquote><button class="guzik pusty" type="button">Posłuchaj</button></article>
+<article class="krok on"><h2>Jeszcze się rozgrzewam</h2><blockquote>„Jeszcze się rozgrzewam. Daj mi kilka minut spokojnej jazdy.”</blockquote><button class="guzik pusty" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4L19 12z"/></svg>Posłuchaj</button></article>
+<article class="krok"><h2>Jestem rozgrzany</h2><blockquote>„Jestem rozgrzany. Teraz możesz na mnie w pełni liczyć.”</blockquote><button class="guzik pusty" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4L19 12z"/></svg>Posłuchaj</button></article>
+<article class="krok"><h2>Trwa wypalanie DPF</h2><blockquote>„Zaczynam czyścić filtr spalin. Pojedźmy jeszcze kilkanaście minut, nie gaś mnie teraz.”</blockquote><button class="guzik pusty" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4L19 12z"/></svg>Posłuchaj</button></article>
+<article class="krok"><h2>Filtr czysty</h2><blockquote>„Filtr czysty. Od razu lepiej się oddycha.”</blockquote><button class="guzik pusty" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.8v14.4L19 12z"/></svg>Posłuchaj</button></article>
 <div class="hud"><div class="zegar"><svg viewBox="0 0 120 92"><path d="M18 88A52 52 0 1 1 102 88"/><path id="l-plyn" d="M18 88A52 52 0 1 1 102 88" pathLength="1"/></svg><p><b><span id="plyn">46</span>°C</b><small>Płyn</small></p></div>
 <div class="zegar"><svg viewBox="0 0 120 92"><path d="M18 88A52 52 0 1 1 102 88"/><path id="l-olej" d="M18 88A52 52 0 1 1 102 88" pathLength="1"/></svg><p><b><span id="olej">32</span>°C</b><small>Olej</small></p></div>
 <div class="sadza"><div id="slup"></div><p><b><span id="sadza">22</span> g</b><small>Sadza w filtrze</small></p></div></div><p class="symul">Symulacja, przykładowe wartości</p></div></section>
