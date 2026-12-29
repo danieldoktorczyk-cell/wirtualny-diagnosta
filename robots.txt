@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://wirtualnydiagnosta.com/sitemap.xml
