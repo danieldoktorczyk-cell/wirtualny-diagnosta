@@ -19,11 +19,12 @@ header{position:absolute;inset:0 0 auto;z-index:3}main,footer{position:relative;
 #dalej{position:absolute;left:50%;bottom:22px;z-index:3;padding:10px;margin-left:-24px;color:#dfe8f3;display:none}.gotowe #dalej{display:block}#dalej svg{display:block;animation:wdol 2s ease-in-out infinite}@keyframes wdol{0%,100%{transform:none;opacity:.55}50%{transform:translateY(7px);opacity:1}}
 .bez-sceny #scena{display:none}.bez-sceny #zapas{display:block;position:absolute;right:0;top:50%;width:62%;transform:translateY(-50%)}
 @media(max-width:860px){#start .tresc{top:auto;transform:none;inset:116px 20px 28px;width:auto;display:flex}#start .marka{display:flex;flex-direction:column;justify-content:space-between;width:100%}#start .lead{margin:0 0 18px}#start .marka .rzad{gap:14px 4px}#start .rzad .guzik{flex:1 1 calc(50% - 4px);padding:12px 8px;white-space:nowrap;font-size:clamp(15.5px,4.3vw,18px)}#dalej{bottom:26px;left:50%}header nav{gap:4px clamp(12px,4.6vw,24px)}.bez-sceny #zapas{width:100%;top:46%}}
-@media(max-width:380px){header nav{font-size:15.5px}}@media(max-width:339px){#start .rzad .guzik{flex-basis:100%}}
+@media(max-width:560px){header nav{flex-wrap:nowrap;font-size:clamp(13.5px,4.1vw,17px);gap:0 clamp(10px,3.6vw,24px)}}
+@media(max-width:380px){}@media(max-width:339px){#start .rzad .guzik{flex-basis:100%}}
 @media(max-width:860px) and (min-aspect-ratio:5/4){#start{min-height:340px}#start .pyt{max-width:42vw}#start .marka{max-width:47vw}#start .marka h2{font-size:32px!important}#start .rzad .guzik{min-height:42px;padding:8px 6px;font-size:15.5px}#start .tresc{inset:92px 20px 16px}#dalej{display:none!important}}
 </style>
 <canvas id="scena" aria-hidden="true"></canvas>
-<header><a class="znak" href="index.html"><i></i>Wirtualny Diagnosta</a><nav aria-label="Główna"><a href="#hologram">Hologram</a><a href="#auto">Auta</a><a href="#raport">Raport</a><a href="wersje.html">Wersje</a><a href="#testy">Testy</a></nav></header>
+<header><a class="znak" href="index.html"><i></i>Wirtualny Diagnosta</a><nav aria-label="Główna"><a href="#auto">Auta</a><a href="#raport">Raport</a><a href="wersje.html">Wersje</a><a href="aktualnosci.html">Aktualności</a><a href="#testy">Testy</a></nav></header>
 <main>
 <section id="start"><img id="zapas" src="auta/a4-b9-allroad-przed.webp" alt="Audi A4 allroad narysowane białą siatką na czarnym tle" width="1180" height="640">
 <div class="tresc"><h1 class="pyt">A gdyby Twoje auto potrafiło mówić?</h1><p class="pyt odp">Pozwól mu przemówić.</p><div class="marka"><div><h2 style="font-size:clamp(38px,5vw,76px);line-height:1.02">Wirtualny Diagnosta</h2><p class="lead" style="margin-top:18px">Wiedz wcześniej niż kontrolka.</p></div>
