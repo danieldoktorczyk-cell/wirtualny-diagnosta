@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="styl.css?v=5">
 <style>main{max-width:760px;margin:auto;padding:clamp(28px,5vw,64px) 20px 80px}main h2{font-size:23px;margin:40px 0 10px}main p,main li{color:#d3dce6;margin-bottom:10px;max-width:68ch}main ul{padding-left:20px}main h1+p{margin-top:18px}.wersja{color:var(--cichy)}</style></head><body>
 <header><a class="znak" href="index.html"><i></i>Wirtualny Diagnosta</a><nav aria-label="Główna"><a href="wersje.html">Wersje</a><a href="aktualnosci.html">Aktualności</a><a href="pytania.html">Pytania</a><a href="index.html#testy">Testy</a></nav></header>
-<main><h1>Polityka prywatności</h1><p>Dotyczy aplikacji „Wirtualny Diagnosta” (pl.doktorczyk.diagnosta).</p><p class="wersja">Obowiązuje od: 1 stycznia 2027.</p>
+<main><h1>Polityka prywatności</h1><p>Dotyczy aplikacji „Wirtualny Diagnosta” (pl.doktorczyk.diagnosta).</p><p class="wersja">Obowiązuje od: 2 stycznia 2027.</p>
 <h2>Kto odpowiada za dane</h2>
 <p>Administratorem danych jest Daniel Doktorczyk, twórca aplikacji Wirtualny Diagnosta.</p>
 <p>Kontakt: <a href="mailto:wirtualnydiagnosta@gmail.com">wirtualnydiagnosta@gmail.com</a></p>
@@ -15,17 +15,28 @@
 <li>Dane auta podane przez Ciebie: np. model, silnik, skrzynia, stan licznika.</li>
 <li>Nazwa i adres wybranego adaptera Bluetooth, potrzebne do połączenia.</li>
 <li>Ustawienia aplikacji.</li>
-<li>Lokalizacja, tylko jeśli włączysz funkcję „Fotoradary i odcinkowe pomiary” i wyrazisz zgodę. Służy wyłącznie do ostrzegania przed fotoradarami i kamerami oraz do liczenia średniej prędkości na odcinku pomiarowym.<br>Położenie jest sprawdzane wyłącznie podczas jazdy, od połączenia z adapterem do jej końca. Za zgodą „Zezwalaj zawsze” działa to także wtedy, gdy aplikacja jest zamknięta. Współrzędne są tylko w pamięci telefonu do końca jazdy: nie są zapisywane w plikach ani nigdzie wysyłane.<br>W wersji 0.6.8 i starszych dziennik jazdy w telefonie może zawierać kod mijanego fotoradaru lub odległość od niego razem z godziną. Z tych danych da się ustalić, gdzie było auto. Wersja 0.6.9 ma już tego nie zapisywać.<br>Zgodę możesz cofnąć w ustawieniach telefonu, a funkcję wyłączyć w aplikacji.</li>
+<li>Lokalizacja, tylko jeśli włączysz funkcję „Fotoradary i odcinkowe pomiary” i wyrazisz zgodę. Służy wyłącznie do ostrzegania przed fotoradarami i kamerami oraz do liczenia średniej prędkości na odcinku pomiarowym.<br>Położenie jest sprawdzane wyłącznie podczas jazdy, od połączenia z adapterem do jej końca. Za zgodą „Zezwalaj zawsze” działa to także wtedy, gdy aplikacja jest zamknięta. Współrzędne są tylko w pamięci telefonu do końca jazdy: nie są zapisywane w plikach ani nigdzie wysyłane.<br>Żeby wcześniej ostrzegać przy kolejnym przejeździe, aplikacja zapamiętuje w telefonie niektóre mijane fotoradary: numer urządzenia z bazy, kierunek dojazdu, liczbę przejazdów i dzień ostatniego. Z tych danych da się ustalić, którędy jechało auto. Nie trafiają do kopii ani do raportu, a usuniesz je w ustawieniach aplikacji przyciskiem „Wyczyść zapamiętane kierunki”.<br>Od wersji 0.6.9 dziennik jazdy nie zawiera danych o fotoradarach. Zapisy z wersji 0.6.8 i starszych mogą zawierać kod mijanego fotoradaru lub odległość od niego razem z godziną. Zostają w telefonie, dopóki ich nie usuniesz.<br>Zgodę możesz cofnąć w ustawieniach telefonu, a funkcję wyłączyć w aplikacji.</li>
 </ul>
 <p>Baza fotoradarów jest częścią aplikacji (dane © OpenStreetMap, licencja ODbL).</p>
 <h2>Gdzie dane są przechowywane</h2>
 <p>Dane zostają w Twoim telefonie: ustawienia w pamięci aplikacji, zapisy jazd i dzienniki w folderze Pobrane/Diagnosta. Usunięcie aplikacji usuwa jej ustawienia. Pliki w folderze Pobrane/Diagnosta możesz przejrzeć i usunąć samodzielnie.</p>
 <h2>Przesyłanie danych</h2>
-<p>Aplikacja nie ma uprawnienia do korzystania z internetu i sama niczego nie wysyła. Zapis jazdy opuszcza telefon tylko wtedy, gdy sam użyjesz przycisku udostępniania i wyślesz go, np. mailem. Przycisk zgłoszenia auta otwiera formularz w przeglądarce, gdzie obowiązuje informacja o danych podana w formularzu.</p>
+<p>Aplikacja nie ma uprawnienia do korzystania z internetu i sama niczego nie wysyła. Dane opuszczają telefon tylko wtedy, gdy sam je wyślesz. Są dwie osobne drogi:</p>
+<ul>
+<li><b>Raport techniczny</b> dla projektu. Przed wysłaniem zobaczysz, co zawiera.</li>
+<li><b>Kopia dla mnie</b> oraz pojedyncze zapisy i dzienniki. To Twoje prywatne pliki, z datami i godzinami jazd. Sam wybierasz, gdzie je zapiszesz. Nie wysyłaj ich do projektu.</li>
+</ul>
+<p> Przycisk zgłoszenia auta otwiera formularz w przeglądarce, gdzie obowiązuje informacja o danych podana w formularzu.</p>
 <p>Jeśli nie da się odtworzyć nagrania, treść komunikatu odczytuje silnik mowy zainstalowany w telefonie, działający według zasad swojego dostawcy.</p>
-<h2>Testerzy, którzy wysyłają zapisy jazd</h2>
-<p>Zapisów z wersji 0.6.8 i starszych już nie przyjmuję. Od wersji 0.6.9 aplikacja ma przygotowywać osobny raport techniczny, bez dat, godzin, przebiegu i danych o fotoradarach.</p>
-<p>Wysyłanie raportu będzie dobrowolne. Raport trafi na adres <a href="mailto:wirtualnydiagnosta@gmail.com">wirtualnydiagnosta@gmail.com</a>, więc zobaczę też adres nadawcy. Posłuży do rozwoju aplikacji i kontaktu w sprawie testów. Analiza z pomocą narzędzi AI będzie wymagać Twojej osobnej zgody. Szczegóły opisuję na stronie <a href="dane-i-ai.html">Dane i AI</a>.</p>
+<h2>Testerzy, którzy wysyłają raport techniczny</h2>
+<p>Wysyłanie raportu jest dobrowolne. Przyjmuję tylko raporty z jazd od wersji 0.6.9.</p>
+<ul>
+<li><b>Raport zawiera:</b> odczyty z auta (m.in. silnik, filtr spalin, AdBlue, akumulator, paliwo), kod silnika, model telefonu i wersję Androida, model adaptera, wersję aplikacji, kody komunikatów, czas liczony od początku jazdy, ogólny stan ruchu (np. „stoi”, „jedzie”) i dystans w pełnych kilometrach.</li>
+<li><b>Raport nie zawiera:</b> dat i godzin, położenia, danych o fotoradarach, dokładnej prędkości, przebiegu, numeru VIN, danych z zakładki Serwis, nazwy auta ani nazwy i adresu adaptera.</li>
+</ul>
+<p>Raport trafia na adres <a href="mailto:wirtualnydiagnosta@gmail.com">wirtualnydiagnosta@gmail.com</a>, w poczcie Gmail firmy Google. Widzę Twój adres i godzinę wysłania, więc przesyłka nie jest anonimowa. Raport służy do rozwoju aplikacji i kontaktu w sprawie testów.</p>
+<p>Raporty przechowuję najdłużej 90 dni od otrzymania. Usunę je wcześniej, jeśli o to poprosisz.</p>
+<p>Raport przeanalizuję z pomocą narzędzi AI tylko wtedy, gdy wyrazisz na to osobną zgodę. W obsłudze zgłoszeń i maili pomaga mi asystent AI (Claude). Szczegóły opisuję na stronie <a href="dane-i-ai.html">Dane i AI</a>.</p>
 <h2>Reklamy, konta, analityka</h2>
 <p>Aplikacja nie ma reklam, kont użytkowników ani narzędzi analitycznych.</p>
 <h2>Twoje prawa</h2>
